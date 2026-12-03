@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
+print("Manikandan")
 class Settings(BaseSettings):
     APP_NAME: str = "Security Auth"
     APP_VERSION: str = "0.1.0"
