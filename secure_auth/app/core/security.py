@@ -4,11 +4,6 @@ import time
 from app.core.config import settings
 
 
-
-    
-
-
-
 class PasswordManagement:
     password_hasher = PasswordHash.recommended()
 
@@ -23,7 +18,7 @@ class PasswordManagement:
         return self.password_hasher.verify(password=password, hash=hashed_password)
 
 
-class TokenManagement:
+class TokenManagement(PasswordManagement):
 
     def create_access_token(self, user_id: str) -> str:
         issued_at = int(time.time())
@@ -47,3 +42,6 @@ class TokenManagement:
             )
         except jwt.InvalidTokenError as exc:
             raise ValueError("Invalid or expired access token") from exc
+
+
+security_management = TokenManagement()
