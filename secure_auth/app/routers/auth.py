@@ -54,5 +54,5 @@ def login(
 @authentication_router.get(
     "/me", response_model=UserResponse, status_code=status.HTTP_200_OK
 )
-def get_profile(user: User = Depends(current_user)):
+def get_profile(user: User = Depends(current_user))->User:
     return user
